@@ -69,7 +69,57 @@
     </main>
 
     <button id="info-btn" aria-label="About Speed Reading">?</button>
+    <button id="moroni-btn" aria-label="The Angel Moroni">🎺</button>
     <button id="theme-toggle" aria-label="Toggle Dark Mode">🌙</button>
+
+    <div id="moroni-modal" class="modal">
+        <div class="modal-content moroni-content">
+            <span class="close-modal close-moroni" aria-label="Close">&times;</span>
+            <div class="moroni-figure">
+                <svg viewBox="0 0 240 260" role="img" aria-label="Illustration of the golden Angel Moroni sounding a trumpet">
+                    <defs>
+                        <radialGradient id="moroni-sky" cx="50%" cy="32%" r="80%">
+                            <stop offset="0%" stop-color="#fdf6e3"/>
+                            <stop offset="100%" stop-color="#a9c4dd"/>
+                        </radialGradient>
+                        <linearGradient id="moroni-gold" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fff3c4"/>
+                            <stop offset="45%" stop-color="#f0c040"/>
+                            <stop offset="100%" stop-color="#b8860b"/>
+                        </linearGradient>
+                    </defs>
+
+                    <rect width="240" height="260" fill="url(#moroni-sky)"/>
+
+                    <!-- Radiant beams behind the figure -->
+                    <g stroke="#f5d76e" stroke-width="3" opacity="0.45" stroke-linecap="round">
+                        <line x1="120" y1="118" x2="120" y2="6"/>
+                        <line x1="120" y1="118" x2="62" y2="18"/>
+                        <line x1="120" y1="118" x2="178" y2="18"/>
+                        <line x1="120" y1="118" x2="20" y2="60"/>
+                        <line x1="120" y1="118" x2="220" y2="60"/>
+                        <line x1="120" y1="118" x2="8" y2="118"/>
+                        <line x1="120" y1="118" x2="232" y2="118"/>
+                    </g>
+
+                    <!-- The Angel Moroni: robed figure sounding the trumpet -->
+                    <g fill="url(#moroni-gold)" stroke="#9c6f0a" stroke-width="1">
+                        <!-- Flowing robe -->
+                        <path d="M98 88 C90 92 88 110 86 130 C82 165 76 205 70 236 L168 236 C160 205 156 165 152 130 C150 110 146 92 138 88 C128 80 108 80 98 88 Z"/>
+                        <!-- Head -->
+                        <circle cx="115" cy="66" r="15" stroke-width="1"/>
+                        <!-- Raised arm at the mouth -->
+                        <path d="M132 92 C141 86 143 78 138 72 C135 67 129 67 125 72 C122 79 124 88 132 92 Z"/>
+                        <!-- Trumpet sounding upward -->
+                        <path d="M124 70 C150 56 176 44 196 34 C200 32 203 31 206 33 C211 37 208 44 202 45 C199 46 197 46 193 48 C173 58 150 70 132 80 Z"/>
+                        <ellipse cx="204" cy="38" rx="7" ry="11" transform="rotate(34 204 38)"/>
+                    </g>
+                </svg>
+            </div>
+            <h2 class="moroni-title">The Angel Moroni</h2>
+            <p class="moroni-caption">&ldquo;And when ye shall receive these things, I would exhort you that ye would ask God&hellip; if these things are not true.&rdquo; &mdash; Moroni 10:4</p>
+        </div>
+    </div>
 
     <div id="info-modal" class="modal">
         <div class="modal-content">
