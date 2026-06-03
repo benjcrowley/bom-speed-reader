@@ -67,7 +67,10 @@ const elements = {
     goalSelect: document.getElementById('goal-select'),
     infoBtn: document.getElementById('info-btn'),
     modal: document.getElementById('info-modal'),
-    closeModal: document.querySelector('.close-modal')
+    closeModal: document.querySelector('.close-modal'),
+    moroniBtn: document.getElementById('moroni-btn'),
+    moroniModal: document.getElementById('moroni-modal'),
+    closeMoroni: document.querySelector('.close-moroni')
 };
 
 document.addEventListener('DOMContentLoaded', init);
@@ -100,6 +103,13 @@ async function init() {
         elements.chapterSelect.value = "training";
         loadSelectedChapter();
     }
+
+    // Greet new visitors with the Angel Moroni pop-up (once).
+    // Remove this localStorage guard to show it on every load.
+    if (!localStorage.getItem('bom_seen_moroni')) {
+        setTimeout(() => { elements.moroniModal.style.display = "block"; }, 800);
+        localStorage.setItem('bom_seen_moroni', '1');
+    }
 }
 
 function setupEventListeners() {
@@ -117,6 +127,10 @@ function setupEventListeners() {
     elements.infoBtn.addEventListener('click', () => elements.modal.style.display = "block");
     elements.closeModal.addEventListener('click', () => elements.modal.style.display = "none");
     window.addEventListener('click', (e) => { if (e.target === elements.modal) elements.modal.style.display = "none"; });
+
+    elements.moroniBtn.addEventListener('click', () => elements.moroniModal.style.display = "block");
+    elements.closeMoroni.addEventListener('click', () => elements.moroniModal.style.display = "none");
+    window.addEventListener('click', (e) => { if (e.target === elements.moroniModal) elements.moroniModal.style.display = "none"; });
 
     let lastTap = 0;
     elements.displayWrapper.addEventListener('click', (e) => {
